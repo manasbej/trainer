@@ -1,0 +1,177 @@
+<div class="page-shell">
+  <header class="topbar">
+    <div>
+      <div class="brand">{{ name }}</div>
+      <div class="tagline">{{ role }}</div>
+    </div>
+    <a class="cta-link" href="#contact">Book a Session</a>
+  </header>
+
+  <main class="content">
+    <section class="hero-section">
+      <div class="hero-left">
+        <div class="hero-image-frame">
+          <img class="hero-image" [src]="heroImage" alt="Rachana Priyadarshini Pattnaik" />
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <p class="eyebrow">Corporate Trainer | Career Readiness Coach</p>
+        <h1>{{ heroTitle }}</h1>
+        <p class="hero-text">{{ heroSubtitle }}</p>
+
+        <div class="hero-stats">
+          <div class="hero-stat" *ngFor="let item of stats">
+            <div class="stat-icon">{{ item.icon }}</div>
+            <span class="stat-value">{{ item.value }}</span>
+            <span class="stat-label">{{ item.label }}</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Let's Collaborate</a>
+          <a class="btn btn-secondary" href="#programs">View Programs</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section service-section">
+      <div class="section-heading">
+        <p class="eyebrow">What I Do</p>
+        <h2>I design and deliver practical training programs that help individuals and teams unlock their true potential.</h2>
+      </div>
+
+      <div class="service-grid">
+        <div class="service-card" *ngFor="let service of services">
+          <div class="service-icon">{{ service.icon }}</div>
+          <h3>{{ service.title }}</h3>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" class="section programs-section">
+      <div class="section-heading">
+        <p class="eyebrow">My Flagship Programs</p>
+        <h2>Programs designed for corporates and engineering students</h2>
+      </div>
+
+      <div class="program-cards">
+        <div class="program-card" *ngFor="let program of programs; let i = index">
+          <div class="program-header">
+            <div class="program-icon">{{ i === 0 ? '👔' : '🎓' }}</div>
+            <div class="program-label">{{ program.title }}</div>
+          </div>
+          <h3>{{ program.subtitle }}</h3>
+          <p class="program-description">{{ program.description }}</p>
+          <ul>
+            <li *ngFor="let point of program.bullets">{{ point }}</li>
+          </ul>
+          <div class="program-outcome">Outcome: {{ program.outcome }}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section approach-section">
+      <div class="section-grid">
+        <div class="approach-card">
+          <p class="eyebrow">Training Approach</p>
+          <div class="approach-chart-panel">
+            <div class="approach-chart">
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="52" fill="#eef5ff" />
+                <circle cx="60" cy="60" r="52" fill="transparent" stroke="#0f4c81" stroke-width="22" stroke-dasharray="82 238" stroke-dashoffset="25" transform="rotate(-90 60 60)" />
+                <circle cx="60" cy="60" r="52" fill="transparent" stroke="#62a0ff" stroke-width="22" stroke-dasharray="58 262" stroke-dashoffset="-135" transform="rotate(-90 60 60)" />
+                <circle cx="60" cy="60" r="52" fill="transparent" stroke="#ffd166" stroke-width="22" stroke-dasharray="36 284" stroke-dashoffset="-255" transform="rotate(-90 60 60)" />
+                <circle cx="60" cy="60" r="52" fill="transparent" stroke="#ff9366" stroke-width="22" stroke-dasharray="24 296" stroke-dashoffset="95" transform="rotate(-90 60 60)" />
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="12" fill="#062f5c" font-weight="700">People</text>
+              </svg>
+            </div>
+            <div class="approach-list">
+              <div class="approach-item" *ngFor="let item of approach">
+                <div class="approach-dot">•</div>
+                <div>
+                  <strong>{{ item.title }}</strong>
+                  <p>{{ item.label }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="method-card">
+          <p class="eyebrow">Training Methodology</p>
+          <ul>
+            <li *ngFor="let item of methodology">
+              <span class="info-icon">{{ item.icon }}</span>
+              {{ item.text }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="delivery-card">
+          <p class="eyebrow">Delivery Formats</p>
+          <ul>
+            <li *ngFor="let item of deliveryFormats">
+              <span class="info-icon">{{ item.icon }}</span>
+              {{ item.text }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section outcome-section">
+      <div class="section-grid three-col">
+        <div class="info-card">
+          <p class="eyebrow">Who I Work With</p>
+          <ul>
+            <li *ngFor="let item of audiences">
+              <span class="info-icon">{{ item.icon }}</span>
+              {{ item.text }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <p class="eyebrow">Key Outcomes</p>
+          <ul>
+            <li *ngFor="let item of outcomes">
+              <span class="info-icon">{{ item.icon }}</span>
+              {{ item.text }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <p class="eyebrow">Why Partner With Me?</p>
+          <ul>
+            <li *ngFor="let item of partnerReasons">
+              <span class="info-icon">{{ item.icon }}</span>
+              {{ item.text }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="contact-panel">
+        <h2>Let’s collaborate to build confident leaders, job-ready students and high-performing teams.</h2>
+        <div class="contact-row">
+          <div>
+            <strong>Email</strong>
+            <p>{{ contactEmail }}</p>
+          </div>
+          <div>
+            <strong>Phone</strong>
+            <p>{{ contactPhone }}</p>
+          </div>
+          <div>
+            <strong>Location</strong>
+            <p>Bhubaneswar, Odisha</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
